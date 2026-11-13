@@ -1,0 +1,9 @@
+; Copy this file to database.ini and fill in your own values.
+; database.ini is listed in .gitignore, so it is never uploaded.
+
+[postgresql]
+host=localhost
+database=tendersdb
+port=5432
+user=postgres
+password=YOUR_PASSWORD_HERE

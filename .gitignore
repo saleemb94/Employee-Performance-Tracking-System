@@ -1,0 +1,20 @@
+# Local database credentials (copy database.ini.example to database.ini)
+database.ini
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Exported data
+exported data/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
