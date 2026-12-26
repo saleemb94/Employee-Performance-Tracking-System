@@ -1,39 +1,7 @@
 import PySimpleGUI as sg
 import experiment
-from operator import itemgetter
-from datetime import datetime
 
 #NOTE: all commented code was used for debugging while creating the code
-
-"""AllEmployees = list(experiment.get_namesList())
-AllEmployeesID = []
-AllEmployeesNames =[]
-for i in AllEmployees:
-    AllEmployeesID.append(i[0])
-    AllEmployeesNames.append(i[1])
-
-AllItems = list(experiment.get_ItemsList())
-AllItemsID = []
-AllItemsNames = []
-for i in AllItems:
-    AllItemsID.append(i[0])
-    AllItemsNames.append(i[1])
-
-
-AllCustomers = list(experiment.get_CustomersList())
-AllCustomersID = []
-AllCustomersNames = []
-for i in AllCustomers:
-    AllCustomersID.append(i[0])
-    AllCustomersNames.append(i[1])
-
-AllTenders = list(experiment.get_TendersList())
-AllTendersID = []
-AllTendersNames = []
-for i in AllTenders:
-    AllTendersID.append(i[0])
-    AllTendersNames.append(i[1])
-"""
 
 def make_win1():    #Main Window
 
@@ -125,8 +93,8 @@ def make_win2():    #Insert Window
               [sg.Text('Serial Number*'),sg.Input(key='serial_num', enable_events=True),sg.Text('Model*'),sg.Input(key='model', enable_events=True)],
               #[sg.Text('Delivery Date*'),sg.Input(key='delivery_date', enable_events=True)],
               #[sg.Text('Installation Date*'),sg.Input(key='installation_date', enable_events=True)],
-              [sg.Text('Delivery Date', key='-TXT-'),sg.Input(key='delivery_date', size=(20,1),enable_events=True), sg.CalendarButton('Choose Delivery Date', close_when_date_chosen=True,format='%y-%m-%d'),sg.Button("Clear Delivery Date")],
-              [sg.Text('Insatallation Date', key='-TXT-'),sg.Input(key='installation_date', size=(20,1)), sg.CalendarButton("Choose Installation Date", close_when_date_chosen=True , format='%y-%m-%d'),sg.Button("Clear Installation Date")],
+              [sg.Text('Delivery Date'),sg.Input(key='delivery_date', size=(20,1),enable_events=True), sg.CalendarButton('Choose Delivery Date', close_when_date_chosen=True,format='%Y-%m-%d'),sg.Button("Clear Delivery Date")],
+              [sg.Text('Installation Date'),sg.Input(key='installation_date', size=(20,1)), sg.CalendarButton("Choose Installation Date", close_when_date_chosen=True , format='%Y-%m-%d'),sg.Button("Clear Installation Date")],
               [sg.Text('Installation Location'),sg.Input(key='installation_loc', enable_events=True),
               sg.Text('Warranty Duration'),sg.Input(key='warranty_duration', enable_events=True)],
               #[sg.Text('Customer id*'),sg.Input(key='in_customer_id', enable_events=True)],
@@ -147,10 +115,10 @@ def make_win2():    #Insert Window
               [sg.Text('Tender id*'),sg.Input(key='tender_id', enable_events=True),sg.Text('Tender Title*'),sg.Input(key='tender_title', enable_events=True)],
               #[sg.Text('Announced in'),sg.Input(key='announced_in', enable_events=True)],
               #[sg.Text('Submitted in'),sg.Input(key='Submitted_in', enable_events=True)],
-              [sg.Text('Announcing Date*', key='-TXT-'),sg.Input(key='announced_in', size=(20,1),enable_events=True), 
-              sg.CalendarButton('Choose Announcing Date', close_when_date_chosen=True,format='%y-%m-%d'),sg.Button("Clear Announcing Date"),
-              sg.Text('Submission Date*', key='-TXT-'),sg.Input(key='Submitted_in', size=(20,1)), sg.CalendarButton("Choose Submission Date", close_when_date_chosen=True , format='%y-%m-%d'),sg.Button("Clear Submission Date")],
-              #[sg.Text('Submission Date*', key='-TXT-'),sg.Input(key='Submitted_in', size=(20,1)), sg.CalendarButton("Choose Submission Date", close_when_date_chosen=True , format='%y-%m-%d'),sg.Button("Clear Submission Date")],
+              [sg.Text('Announcing Date*'),sg.Input(key='announced_in', size=(20,1),enable_events=True), 
+              sg.CalendarButton('Choose Announcing Date', close_when_date_chosen=True,format='%Y-%m-%d'),sg.Button("Clear Announcing Date"),
+              sg.Text('Submission Date*'),sg.Input(key='Submitted_in', size=(20,1)), sg.CalendarButton("Choose Submission Date", close_when_date_chosen=True , format='%Y-%m-%d'),sg.Button("Clear Submission Date")],
+              #[sg.Text('Submission Date*'),sg.Input(key='Submitted_in', size=(20,1)), sg.CalendarButton("Choose Submission Date", close_when_date_chosen=True , format='%Y-%m-%d'),sg.Button("Clear Submission Date")],
               [sg.Text('Customer Name*'),sg.OptionMenu(values=experiment.get_CustomersList(),size=(25,10), default_value='',key='-Cust_Name-'),sg.Button("Clear Customer Name"),
               sg.Text('Worked by Employee Name*'),sg.OptionMenu(values=experiment.get_namesList(),size=(25,10), default_value='',key='-WEMP_Name-'),sg.Button("Clear Employee Name")],
               #[sg.Text('Customer id*'),sg.Input(key='t_customer_id', enable_events=True)],
@@ -215,9 +183,9 @@ def make_win4():    #Delete Window
     
     Eoptions = ['emp_id','first_name', 'last_name', 'target']
     Coptions = ['customer_id','customer_name', 'customer_loc']
-    Toptions = ['tender_id','tender_title', 'announced_in', 'Submitted_in', 'customer_id','emp_id']
+    Toptions = ['tender_id','tender_title', 'announced_in', 'submitted_in', 'customer_id','emp_id']
     IToptions = ['item_id','item_name', 'item_price']
-    INoptions = ['serial_num','model', 'delivery_date', 'installation_date', 'warranty_duration','installation_loc','customer_id','emp_id']
+    INoptions = ['serial_num','model', 'delivery_date', 'installation_date', 'warranty_duration','installation_loc','customer_id','tender_id']
 
     employee_layout = [[sg.Text('Fill the fields below')],
               [sg.Text('Delete'),sg.OptionMenu(values=Eoptions,size=(4,8), default_value='',key='-E_Att-'),sg.Text('='),
@@ -299,662 +267,172 @@ def create_table(headings,values,selected_table):
                     tooltip='Info')]]
     return sg.Window("{} Information".format(selected_table),table_layout, finalize=True)
 
-mainWindow, insertWindow, deleteWindow, create_tableWin = make_win1(), None, None,None        # start off with 1 window open
 
-while True:             # Event Loop
-    X = 0
-    window, event, values = sg.read_all_windows()
-    if event == sg.WIN_CLOSED or event == 'Exit':
-        window.close()
-        if window == insertWindow:       # if closing insertwindow, mark as closed
-            insertWindow = None
-        if window == deleteWindow:       # if closing win 2, mark as closed
-            deleteWindow = None
-        if window == create_tableWin:       # if closing win 2, mark as closed
-            create_tableWin = None
-        elif window == mainWindow:     # if closing win 1, exit program
-            break
-    
-    
-    elif event == 'All Employees':
-        selected_table = "All Employees"
-        headings,values = experiment.showEmployeeTable() 
-        #print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-    
-    elif event == 'All Customers':
-        selected_table = "All Customers"
-        headings,values = experiment.showCustomerTable() 
-        #print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-    
-    elif event == 'All Items':
-        selected_table = "All Items"
-        headings,values = experiment.showItemsTable() 
-        #print(headings,values)
-        #sg.Print(experiment.showItemsTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-    
-    elif event == 'All Tenders':
-        selected_table = "All Tenders"
-        headings,values = experiment.showTenderTable('all') 
-        print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-
-    elif event == 'Yearly Performance':
-        
-        selected_table = 'Employees Yearly Report'
-        headings,values = experiment.get_EmployeesYearlyPerformance() 
-        print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-
-    elif event == 'Show Tenders Report':
-        selected_table = 'Tenders Yearly Report'
-        headings,values = experiment.get_TendersYearlyReport() 
-        print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
+def matching_rows(rows, searches):
+    """Rows whose columns equal the filled-in fields. searches = [(column number, text), ...]"""
+    wanted = [(column, str(text).strip().casefold()) for column, text in searches if text and str(text).strip()]
+    return [row for row in rows
+            if all(row[column] is not None and str(row[column]).strip().casefold() == text for column, text in wanted)]
 
 
-    elif event == 'Show Installations Report':
-        selected_table = 'Installations Yearly Report'
-        headings,values = experiment.get_InstallationsYearlyReport() 
-        print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-
-    elif event == 'Show Won Tenders':
-        selected_table = "Won Tenders"
-        headings,values = experiment.showTenderTable('won') 
-        print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-    
-    elif event == 'Show Lost Tenders':
-        selected_table = "Lost Tenders"
-        headings,values = experiment.showTenderTable('lost') 
-        print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)
-
-    elif event == 'All Installations':
-        selected_table = "All Installations"
-        headings,values = experiment.showInstallationTable() 
-        #print(headings,values)
-        #sg.Print(experiment.showEmployeeTable())
-        create_tableWin = create_table(headings,sorted(values,key = itemgetter(0)),selected_table)    
-    
-    elif event == 'Add Employee': 
-        Eheadings,Evalues = experiment.showEmployeeTable()
-        E = experiment.Employee(values['emp_id'],values['first_name'].strip(),values['last_name'].strip(),values['target'])
-        
-        if E is None:
-            Evalues.append([values['emp_id'],values['first_name'].strip(),values['last_name'].strip(),values['target']])
-            window['-E_TABLE-'].update(values =Evalues)
-            sg.popup('Employee added')
-        else: 
-            sg.popup(E)
-
-        
-    elif event == 'Customer Search':
-        Cheadings,Cvalues = experiment.showCustomerTable()
-
-        search_values = [values['customer_id'],values['customer_name'],values['customer_loc'],values['-MEMP_Name-']]
-        
-        new_search_values = list(filter(None, search_values))
-        filtered_serch_values=[]
-        for i in new_search_values:
-            a=0
-            try:
-                i = int(i)
-            except:
-                a=1
-                print ("a is not an integer")
-
-            if a==0:
-                filtered_serch_values.append(int(i))
-            elif a==1:
-                filtered_serch_values.append(i)
+def refresh(window):
+    """Reload every table, and the drop-down lists if the window has them."""
+    window['-E_TABLE-'].update(values=experiment.showEmployeeTable()[1])
+    window['-CTABLE-'].update(values=experiment.showCustomerTable()[1])
+    window['-ITABLE-'].update(values=experiment.showItemsTable()[1])
+    window['-T_TABLE-'].update(values=experiment.showTenderTable('all')[1])
+    window['-INTABLE-'].update(values=experiment.showInstallationTable()[1])
+    lists = {'-MEMP_Name-': experiment.get_namesList, '-WEMP_Name-': experiment.get_namesList,
+             '-Cust_Name-': experiment.get_CustomersList, '-IN_Cust_Name-': experiment.get_CustomersList,
+             '-Oitem_Name-': experiment.get_ItemsList, '-IN_Tend_Name-': experiment.get_TendersList}
+    for key, get_values in lists.items():
+        if key in window.AllKeysDict:
+            window[key].update(values=get_values())
 
 
-        #print(filtered_serch_values)
-
-        
-        a=0
-        NewCvalues=[]
-        
-        for i in Cvalues:
-            if list(set(i) & set(filtered_serch_values)) == filtered_serch_values:
-              NewCvalues.append(i)
-                #print(NewCvalues)
-            #else:
-             #   print(type(a))
-              #  print(type(i[0]))
-        window['-CTABLE-'].update(values = NewCvalues)
-
-    elif event == 'Item Search':
-        ITheadings,ITvalues = experiment.showItemsTable()
-
-        search_values = [values['item_id'],values['item_name'],values['item_price']]
-        
-        new_search_values = list(filter(None, search_values))
-        filtered_serch_values=[]
-        for i in new_search_values:
-            a=0
-            try:
-                i = int(i)
-            except:
-                a=1
-                #print ("a is not an integer")
-
-            if a==0:
-                filtered_serch_values.append(int(i))
-            elif a==1:
-                filtered_serch_values.append(i)
-            
+def report(window, error, message):
+    """Show the error, or the success message with fresh tables."""
+    if error is None:
+        refresh(window)
+        sg.popup(message)
+    else:
+        sg.popup_error(error)
 
 
-        print(filtered_serch_values)
-        
-        NewITvalues=[]
-        
-        for i in ITvalues:
-            if (set(i) & set(filtered_serch_values) == set(filtered_serch_values)):
-                NewITvalues.append(i)
-                print(NewITvalues)
-            else:
-                print(type(a))
-                print(type(i[0]))
-        window['-ITABLE-'].update(values = NewITvalues)
-
-    elif event == 'Installation Search':
-        INheadings,INvalues = experiment.showInstallationTable()
-        a=0
-        T_IN_id =[]
-        for i in AllTenders:
-                if i[1] == values['-IN_Tend_Name-']:
-                    
-                    T_IN_id = AllTenders[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-        search_values = [values['serial_num'],values['model'],values['delivery_date'],values['installation_date'],values['warranty_duration'],
-                        values['installation_loc'],values['-IN_Cust_Name-'],T_IN_id]
-        
-        new_search_values = list(filter(None, search_values))
-        filtered_serch_values=[]
-        for i in new_search_values:
-            a=0
-            try:
-                i = int(i)
-            except:
-                a=1
-                #print ("a is not an integer")
-            if a==0:
-                filtered_serch_values.append(int(i))
-            elif a==1:
-                filtered_serch_values.append(i)
+def check_dates(first, second):
+    # Dates are YYYY-MM-DD text, so comparing the text compares the dates
+    if not first or not second:
+        raise ValueError('Please choose both dates.')
+    if first > second:
+        raise ValueError('Invalid dates: the first date is after the second.')
 
 
-        print(filtered_serch_values)
-        
-        NewINvalues=[]
-        
-        for i in INvalues:
-            if (set(i) & set(filtered_serch_values) == set(filtered_serch_values)):
-                NewINvalues.append(i)
-                #print(NewINvalues)
-            #else:
-                #print(type(a))
-                #print(type(i[0]))
-        window['-INTABLE-'].update(values = NewINvalues)
+# Buttons that open a table window: title and the function that loads it
+TABLES = {
+    'Yearly Performance': ('Employees Yearly Report', experiment.get_EmployeesYearlyPerformance),
+    'Show Tenders Report': ('Tenders Yearly Report', experiment.get_TendersYearlyReport),
+    'Show Installations Report': ('Installations Yearly Report', experiment.get_InstallationsYearlyReport),
+    'Show Won Tenders': ('Won Tenders', lambda: experiment.showTenderTable('won')),
+    'Show Lost Tenders': ('Lost Tenders', lambda: experiment.showTenderTable('lost')),
+}
 
-    elif event == 'Tender Search':
-        Theadings,Tvalues = experiment.showTenderTable('all')
-        a = 0
-        C_T_id =[]
-        W_E_id=[]
-        I_T_id=[]
+# Search buttons: table to fill, loader, and the input key for each column number
+SEARCHES = {
+    'Employee Search': ('-E_TABLE-', experiment.showEmployeeTable,
+                        {0: 'emp_id', 1: 'first_name', 2: 'last_name', 3: 'target'}),
+    'Customer Search': ('-CTABLE-', experiment.showCustomerTable,
+                        {0: 'customer_id', 1: 'customer_name', 2: 'customer_loc', 3: '-MEMP_Name-'}),
+    'Item Search': ('-ITABLE-', experiment.showItemsTable, {0: 'item_id', 1: 'item_name', 2: 'item_price'}),
+    'Installation Search': ('-INTABLE-', experiment.showInstallationTable,
+                            {0: 'serial_num', 1: 'model', 2: 'delivery_date', 3: 'installation_date',
+                             4: 'warranty_duration', 5: 'installation_loc', 6: '-IN_Cust_Name-'}),
+    'Tender Search': ('-T_TABLE-', lambda: experiment.showTenderTable('all'),
+                      {0: 'tender_id', 1: 'tender_title', 2: '-Oitem_Name-', 3: 'announced_in',
+                       4: 'Submitted_in', 5: '-Cust_Name-', 6: '-WEMP_Name-'}),
+}
 
-        for i in AllCustomers:
-            if i[1] == values['-Cust_Name-']:
-                    
-                C_T_id = AllCustomers[a][0]
-                a+=1
-            else:
-                a+=1
-            a=0
+# Delete buttons: database table, attribute key, value key
+DELETES = {
+    'Delete Employee': ('employees', '-E_Att-', '-E_DATA-'),
+    'Delete Customer': ('customers', '-C_Att-', '-C_DATA-'),
+    'Delete Installation': ('installations', '-IN_Att-', '-IN_DATA-'),
+    'Delete Item': ('items', '-IT_Att-', '-IT_DATA-'),
+    'Delete Tender': ('tenders', '-T_Att-', '-T_DATA-'),
+}
 
-            for i in AllEmployees:
-                if i[1] == values['-WEMP_Name-']:
-                    
-                    W_E_id = AllEmployees[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-            a=0
-            
-            for i in AllItems:
-                if i[1] == values['-Oitem_Name-']:
-                    
-                    I_T_id = AllItems[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-        search_values = [values['tender_id'], values['tender_title'], values['-Oitem_Name-'], values['announced_in'], values['Submitted_in'],values['-Cust_Name-'],values['-WEMP_Name-']]
-        
-        new_search_values = list(filter(None, search_values))
-        filtered_search_values=[]
-        
-        for i in new_search_values:
-            a=0
-            try:
-                i = int(i)
-            except:
-                a=1
-                #print ("a is not an integer")
-            
-            try:
-                #print("maybe a date")
-                i = datetime.strptime(i,'%Y-%m-%d').date()
-            except:
-                a=2
-                #print("Not a date")
-                
-            if a==0:
-                filtered_search_values.append(int(i))
-            elif a==1:
-                #print("date is",type(i))
-                filtered_search_values.append(i)
-            elif a==2:
-                filtered_search_values.append(i)
+# Clear buttons and the field each one empties
+CLEARS = {
+    'Clear Customer Manager Name': '-MEMP_Name-', 'Clear Customer Name (installation)': '-IN_Cust_Name-',
+    'Clear Customer Name': '-Cust_Name-', 'Clear Tender Name': '-IN_Tend_Name-',
+    'Clear Employee Name': '-WEMP_Name-', 'Clear Item Name': '-Oitem_Name-',
+    'Clear Delivery Date': 'delivery_date', 'Clear Installation Date': 'installation_date',
+    'Clear Announcing Date': 'announced_in', 'Clear Submission Date': 'Submitted_in',
+}
 
 
-        print(filtered_search_values)
-        
-        NewTvalues=[]
-        
-        for i in Tvalues:
-            print(i)
-            if (set(i) & set(filtered_search_values) == set(filtered_search_values)):
-                NewTvalues.append(i)
-                #print(NewTvalues)
-            #else:
-                #print(type(a))
-                #print(type(i[0]))
-        window['-T_TABLE-'].update(values = NewTvalues)
+def handle(window, event, values):
+    """Do what a button asks. Errors are shown by the event loop."""
+    if event == 'Add':
+        make_win2()
+    elif event == 'Delete':
+        make_win4()
+    elif event == 'Refresh':
+        refresh(window)
+    elif event in TABLES:
+        title, load = TABLES[event]
+        headings, rows = load()
+        create_table(headings, rows, title)
+    elif event in SEARCHES:
+        key, load, fields = SEARCHES[event]
+        searches = [(column, values[field]) for column, field in fields.items()]
+        if event == 'Installation Search' and values['-IN_Tend_Name-']:
+            searches.append((7, experiment.tender_id(values['-IN_Tend_Name-'])))
+        window[key].update(values=matching_rows(load()[1], searches))
+    elif event in CLEARS:
+        window[CLEARS[event]].update("")
 
-    elif event == 'Employee Search':
-        Eheadings,Evalues = experiment.showEmployeeTable()
-
-        search_values = [values['emp_id'],values['first_name'],values['last_name'],values['target']]
-        
-        new_search_values = list(filter(None, search_values))
-        filtered_serch_values=[]
-        for i in new_search_values:
-            a=0
-            try:
-                i = int(i)
-            except:
-                a=1
-                #print ("a is not an integer")
-            if a==0:
-                filtered_serch_values.append(int(i))
-            elif a==1:
-                filtered_serch_values.append(i)
-
-
-        #print(filtered_serch_values)
-
-        EEvalues=[]
-        for i in Evalues:
-            
-            EEvalues.append(i[0:4])
-            #print(EEvalues)
-
-        NewEvalues=[]
-        for i in Evalues:
-            if (set(i[0:4]) & set(filtered_serch_values) == set(filtered_serch_values)):
-                print("found")
-                NewEvalues.append(i)
-            else:
-                print("not found")
-        #NewEvalues = [value for value in new_search_values if value in EEvalues]
-        #print(set(i))
-        #print(set(filtered_serch_values))
-        #for i in EEvalues:
-         #   print(i)
-          #  if list(set(i) & set(filtered_serch_values)) == filtered_serch_values:
-           #     NewEvalues.append(i)
-                #print(NewEvalues)
-            #else:
-                #sg.popup("empty")
-                
-        window['-E_TABLE-'].update(values = NewEvalues)
-
-        
-
-    elif event == 'Add Customer': 
-        Cheadings,Cvalues = experiment.showCustomerTable()
-
-        C = experiment.customer(values['customer_id'],values['customer_name'],values['customer_loc'])
-        
-        if C is None:
-            Cvalues.append([values['customer_id'],values['customer_name'],values['customer_loc'],""])
-            #AllCustomers.append(values['customer_id'],values['customer_name'])
-            #AllCustomersID.append(values['customer_id'])
-            #AllCustomersNames.append(values['customer_name'])
-            window['-Cust_Name-'].update(values=experiment.get_CustomersList())
-            window['-CTABLE-'].update(values =Cvalues)
-            sg.popup('Customer added')
-        else: 
-            sg.popup(C)
-
-
+    elif event == 'Add Employee':
+        report(window, experiment.Employee(values['emp_id'], values['first_name'].strip(),
+                                           values['last_name'].strip(), values['target']), 'Employee added')
+    elif event == 'Add Customer':
+        report(window, experiment.customer(values['customer_id'], values['customer_name'].strip(),
+                                           values['customer_loc'].strip()), 'Customer added')
     elif event == 'Add Managing Employee':
-        
-        MEheadings,MEvalues = experiment.showCustomerTable()
-        a=0
+        report(window, experiment.managed_by(values['customer_id'],
+                                             experiment.employee_id(values['-MEMP_Name-'])), 'Added')
+    elif event == 'Add Item':
+        report(window, experiment.item(values['item_id'], values['item_name'].strip(),
+                                       values['item_price']), 'Item added')
+    elif event in ('Add as Won', 'Add as Lost'):
+        check_dates(values['announced_in'], values['Submitted_in'])
+        lost = event == 'Add as Lost'
+        if lost and not values['winning_company'].strip():
+            raise ValueError('Please enter the winning company.')
+        error = experiment.add_tender(values['tender_id'], values['tender_title'].strip(),
+                                      values['announced_in'], values['Submitted_in'],
+                                      experiment.customer_id(values['-Cust_Name-']),
+                                      experiment.employee_id(values['-WEMP_Name-']),
+                                      experiment.item_id(values['-Oitem_Name-']),
+                                      values['winning_company'].strip() if lost else None)
+        report(window, error, 'Lost tender added' if lost else 'Won tender added')
+    elif event == 'Add Installation':
+        check_dates(values['delivery_date'], values['installation_date'])
+        error = experiment.Installation(values['serial_num'].strip(), values['model'].strip(),
+                                        values['delivery_date'], values['installation_date'],
+                                        values['warranty_duration'], values['installation_loc'].strip(),
+                                        experiment.customer_id(values['-IN_Cust_Name-']),
+                                        experiment.tender_id(values['-IN_Tend_Name-']))
+        report(window, error, 'New installation added')
 
-        for i in AllEmployees:
-            if i[1] == values['-MEMP_Name-']:
-                #print(values['-MEMP_Name-'])
-                m_emp_id = AllEmployees[a][0]
-                a+=1
-            else:
-                a+=1
-                continue
-
-        a=0
-        ME = experiment.managed_by(int(values['customer_id']),m_emp_id)
-
-        if ME is None: 
-
-            for i in MEvalues:
-                if i[3] is None or i[3] == "":
-                    MEvalues[a][3] =  values['-MEMP_Name-']
-                    a+=1
-                else:
-                    a+=1
-                    continue
-                    
-
-            window['-CTABLE-'].update(values=MEvalues)
-            sg.popup('Added')
-        else: 
-            sg.popup(ME)
-        
-
-    elif event == 'Add Item': 
-
-            ITheadings,ITvalues = experiment.showItemsTable()
-
-            IT = experiment.item(values['item_id'],values['item_name'],values['item_price'])
-            
-            if IT is None:
-                ITvalues.append([values['item_id'],values['item_name'],values['item_price']])
-                window['-ITABLE-'].update(values =ITvalues)
-                window['-Oitem_Name-'].update(values=experiment.get_ItemsList())
-                sg.popup('Item added')
-            else: 
-                sg.popup(IT)
+    elif event in DELETES:
+        table, attribute_key, value_key = DELETES[event]
+        attribute, value = values[attribute_key], values[value_key]
+        if not attribute or not value.strip():
+            raise ValueError('Please choose a field and enter a value.')
+        if sg.popup_yes_no(f'Delete every row in {table} where {attribute} = {value}?\n'
+                           'Records that depend on them are deleted too.') != 'Yes':
+            return
+        deleted = experiment.deleteQuery(table, attribute, value)
+        if isinstance(deleted, Exception):
+            raise deleted
+        refresh(window)
+        sg.popup(f'{deleted} row(s) deleted')
 
 
-    elif event == 'Add as Won':
-            Wheadings,Wvalues = experiment.showTenderTable('all') 
-
-            a = 0
-            
-            for i in AllCustomers:
-                if i[1] == values['-Cust_Name-']:
-                    
-                    C_T_id = AllCustomers[a][0]
-                    a+=1
-                else:
-                    a+=1
-                    continue
-
-            a=0
-
-            for i in AllEmployees:
-                if i[1] == values['-WEMP_Name-']:
-                    
-                    W_E_id = AllEmployees[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-            a=0
-            
-            for i in AllItems:
-                if i[1] == values['-Oitem_Name-']:
-                    
-                    I_T_id = AllItems[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-            if values['announced_in'] > values['Submitted_in']:
-                sg.popup("Invalid Dates")           
-            else:
-                T = experiment.Tender(values['tender_id'], values['tender_title'], values['announced_in'], values['Submitted_in'], C_T_id, W_E_id)
-                OI = experiment.Offered_in(values['tender_id'], I_T_id)
-                W = experiment.Won(values['tender_id'])
-
-                 
-                if T is None and OI is None and W is None:
-                    Wvalues.append([values['tender_id'], values['tender_title'], values['-Oitem_Name-'], values['announced_in'], values['Submitted_in'],values['-Cust_Name-'],values['-WEMP_Name-']])
-                    window['-T_TABLE-'].update(values=Wvalues)
-                    #AllTenders.append([values['tender_id'],values['tender_title']])
-                    #AllTendersID.append(values['tender_id'])
-                    #AllTendersNames.append(values['tender_title'])
-                    window['-IN_Tend_Name-'].update(values=experiment.get_TendersList())
-                    sg.popup('Won tender added')
-                else: 
-                    sg.popup(T,OI,W)
-            
-
-    elif event == 'Add as Lost': 
-
-            Lheadings,Lvalues = experiment.showTenderTable('all') 
-
-            a = 0
-            
-            for i in AllCustomers:
-                if i[1] == values['-Cust_Name-']:
-                    
-                    C_T_id = AllCustomers[a][0]
-                    a+=1
-                else:
-                    a+=1
-                    continue
-
-            a=0
-
-            for i in AllEmployees:
-                if i[1] == values['-WEMP_Name-']:
-                    
-                    W_E_id = AllEmployees[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-            a=0
-            
-            for i in AllItems:
-                if i[1] == values['-Oitem_Name-']:
-                    
-                    I_T_id = AllItems[a][0]
-                    a+=1
-                else:
-                    a+=1
-           
-            if values['announced_in'] > values['Submitted_in']:
-                sg.popup("Invalid Dates")
-            else:
-
-                T = experiment.Tender(values['tender_id'], values['tender_title'], values['announced_in'], values['Submitted_in'], C_T_id, W_E_id)
-                OI = experiment.Offered_in(values['tender_id'], I_T_id)
-                L = experiment.Lost(values['tender_id'],values['winning_company'])
-
-                if T is None and OI is None and L is None:
-                    Lvalues.append([values['tender_id'], values['tender_title'], values['-Oitem_Name-'], values['announced_in'], values['Submitted_in'],values['-Cust_Name-'],values['-WEMP_Name-']])
-                    window['-T_TABLE-'].update(values=Lvalues)
-                    sg.popup('Lost tender added')
-                else: 
-                    sg.popup(T,OI,L)
-            
-
-    elif event == 'Add Installation': 
-
-            INheadings,INvalues = experiment.showInstallationTable() 
-
-            a = 0
-            
-            for i in AllCustomers:
-                if i[1] == values['-IN_Cust_Name-']:
-                    
-                    C_IN_id = AllCustomers[a][0]
-                    a+=1
-                else:
-                    a+=1
-                    continue
-
-            a=0
-
-            for i in AllTenders:
-                if i[1] == values['-IN_Tend_Name-']:
-                    
-                    T_IN_id = AllTenders[a][0]
-                    a+=1
-                else:
-                    a+=1
-
-            a=0
-
-            if values['delivery_date'] > values['installation_date']:
-                sg.popup("invalid dates")
-            else:
-                
-                I = experiment.Installation(values['serial_num'], values['model'], values['delivery_date'], values['installation_date'],
-                                            values['warranty_duration'], values['installation_loc'], C_IN_id ,
-                                            T_IN_id)
-
-            
-                if I is None:
-                    INvalues.append([values['serial_num'], values['model'], values['delivery_date'], values['installation_date'],
-                                                values['warranty_duration'], values['installation_loc'], values['-IN_Cust_Name-'],
-                                                T_IN_id])
-                    window['-INTABLE-'].update(values=INvalues)
-                    sg.popup('New installation added')
-                else: 
-                    sg.popup(I)
-
-    
-    elif event == 'Add': #open insert window
-        
+def run():
+    mainWindow = make_win1()
+    while True:             # Event Loop
+        window, event, values = sg.read_all_windows()
+        if event == sg.WIN_CLOSED or event == 'Exit':
+            window.close()
+            if window == mainWindow:     # closing the main window exits the program
+                break
+            continue
         try:
-          insertWindow = make_win2()
-        except:
-          sg.popup('No Data')
-
-    elif event == 'Choose Delivery Date':
-        date = sg.popup_get_date()
-        if date:
-            month, day, year = date
-            #print(day,month,year)
-            window['delivery_date'].update(f"{year}-{month:0>2d}-{day:0>2d}")
-
-    elif event == 'Choose Installation Date':
-        date = sg.popup_get_date()
-        if date:
-            month, day, year = date
-            window['installation_date'].update(f"{year}-{month:0>2d}-{day:0>2d}")
-
-    elif event == 'Choose Announcing Date':
-        date = sg.popup_get_date()
-        if date:
-            month, day, year = date
-            #print(day,month,year)
-            window['announced_in'].update(f"{year}-{month:0>2d}-{day:0>2d}")
-
-    elif event == 'Choose Submission Date':
-        date = sg.popup_get_date()
-        if date:
-            month, day, year = date
-            window['Submitted_in'].update(f"{year}-{month:0>2d}-{day:0>2d}")
-
-    elif event == 'Delete': #open Delete window
-
-        deleteWindow = make_win4()
-
-    elif event =='Refresh':
-        
-        Eheadings,Evalues = experiment.showEmployeeTable()
-        window['-E_TABLE-'].update(values=Evalues) 
-        
-        Cheadings,Cvalues = experiment.showCustomerTable()
-        window['-CTABLE-'].update(values=Cvalues) 
-        
-        Iheadings,Ivalues = experiment.showItemsTable()
-        window['-ITABLE-'].update(values=Ivalues) 
-       
-        Theadings,Tvalues = experiment.showTenderTable('all') 
-        window['-T_TABLE-'].update(values=Tvalues)
-        
-        INheadings,INvalues = experiment.showInstallationTable()
-        window['-INTABLE-'].update(values=INvalues) 
-    
-              
-    elif event =='Delete Employee':
-        
-        try:
-            E = experiment.deleteQuery('employees',values['-E_Att-'],values['-E_DATA-'])
-        except:
-            sg.popup(E)
-        
-    elif event =='Delete Customer':
-        E = experiment.deleteQuery('customers',values['-C_Att-'],values['-C_DATA-'])
-    elif event =='Delete Installation':
-        E = experiment.deleteQuery('installations',values['-IN_Att-'],values['-IN_DATA-'])
-    elif event =='Delete Item':
-        E = experiment.deleteQuery('items',values['-IT_Att-'],values['-IT_DATA-'])
-    elif event =='Delete Tender':
-        E = experiment.deleteQuery('tenders',values['-T_Att-'],values['-T_DATA-'])
-
-               
-        
-
-    elif event =='Clear Customer Manager Name':
-        window['-MEMP_Name-'].update("")
-    elif event =='Clear Customer Name (installation)':
-        window['-IN_Cust_Name-'].update("")
-    elif event =='Clear Customer Name':
-        window['-Cust_Name-'].update("")
-    
-    elif event =='Clear Delivery Date':
-        window['delivery_date'].update("")
-    elif event =='Clear Installation Date':
-        window['installation_date'].update("")
-    elif event =='Clear Tender Name':
-        window['-IN_Tend_Name-'].update("")
-
-    elif event =='Clear Employee Name':
-        window['-WEMP_Name-'].update("")
-    elif event =='Clear Item Name':
-        window['-Oitem_Name-'].update("")
-    elif event =='Clear Announcing Date':
-        window['announced_in'].update("")
-    elif event =='Clear Submission Date':
-        window['Submitted_in'].update("")
+            handle(window, event, values)
+        except Exception as error:
+            sg.popup_error(error)
 
 
-
-window.close()
+if __name__ == '__main__':
+    run()

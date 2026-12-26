@@ -1,5 +1,4 @@
 import main
-from prettytable import PrettyTable
 
 
 
@@ -179,7 +178,7 @@ def updateQuery(selected_table,update_att,update_val,ref_att,ref_val):
 	selected_table1 = selected_table
 	
 	data = (
-	[update_att,update_att]
+	[update_att,update_val]
 
 	)
 
@@ -187,17 +186,10 @@ def updateQuery(selected_table,update_att,update_val,ref_att,ref_val):
 		[ref_att,ref_val]
 
 		)
-	main.update(selected_table1,data,reference_att)
+	return main.update(selected_table1,data,reference_att)
 
 def deleteQuery(selected_table,attribute,Value):
 	selected_table1 = selected_table
-	
-	a=0
-	try:
-		Value = int(Value)
-	except:
-		a=1
-
 	
 	data = (
 	[attribute,Value]
@@ -207,7 +199,7 @@ def deleteQuery(selected_table,attribute,Value):
 	
 
 
-	D = main.delete(selected_table1,data,a)
+	D = main.delete(selected_table1,data)
 	if D is None:
 		return D
 	else:
@@ -471,47 +463,14 @@ def showItemsTable():
  #print (ItemsTable)
  return headings,Tdata
 
-def showItemsTable():
-
- #print("printing items table .....")
- columnData = tuple(main.get_allItems())
-
- 
- headings = ["Item ID","Item Name","Price"]
- #ItemsTable = PrettyTable(headings) 
- 
- Rdata =[]
- Tdata = []
- 
- a = 0
- for i in columnData:
- 	
- 	Rdata = Rdata + [i]
- 	
- 	if a==2:
- 			
- 		#ItemsTable.add_row(Rdata)
- 		Tdata.append(Rdata) 
- 		
- 		Rdata = []	
- 
- 		a = 0
- 	else:
-
- 		a+=1
-
- #print (ItemsTable)
- return headings,Tdata
-
 def get_EmployeesYearlyPerformance():
 	
  columnData = tuple(main.EmployeesYearlyPerformance())
- headings = ["Employee id","Name","Year","Target","Acheived Target","Total Won","Total Lost"]
+ headings = ["Employee id","Name","Year","Target","Achieved Target","Total Won","Total Lost"]
  Rdata =[]
  Tdata =[]
  a = 0
  for i in columnData:
- 	print(i)
  	Rdata = Rdata + [i]
  	if a==6:
  		#CustomerTable.add_row(list[Rdata]) 
@@ -532,7 +491,6 @@ def get_InstallationsYearlyReport():
  Tdata =[]
  a = 0
  for i in columnData:
- 	print(i)
  	Rdata = Rdata + [i]
  	if a==1:
  		#CustomerTable.add_row(list[Rdata]) 
@@ -553,30 +511,8 @@ def get_TendersYearlyReport():
  Tdata =[]
  a = 0
  for i in columnData:
- 	print(i)
  	Rdata = Rdata + [i]
  	if a==2:
- 		#CustomerTable.add_row(list[Rdata]) 
- 		Tdata.append(Rdata)
- 		Rdata = []
- 		a = 0
- 	else:
- 		a+=1
-
- #print (CustomerTable)
- return headings,Tdata
-
-def get_InstallationsYearlyReport():
-	
- columnData = tuple(main.InstallationsReport())
- headings = ["Year","Installations Count"]
- Rdata =[]
- Tdata =[]
- a = 0
- for i in columnData:
- 	print(i)
- 	Rdata = Rdata + [i]
- 	if a==1:
  		#CustomerTable.add_row(list[Rdata]) 
  		Tdata.append(Rdata)
  		Rdata = []
@@ -615,3 +551,28 @@ def showCustomerTable():
 
  #print (CustomerTable)
  return headings,Tdata
+
+def add_tender(tender_id,tender_title,announced_in,submitted_in,customer_id,emp_id,item_id,winning_company=None):
+	"""Save a tender, its item and its result together. Won unless winning_company is given."""
+	rows = [
+	("tenders", [["tender_id",tender_id],["tender_title",tender_title],["announced_in",announced_in],
+	["submitted_in",submitted_in],["customer_id",customer_id],["emp_id",emp_id]]),
+	("offered_in", [["tender_id",tender_id],["item_id",item_id]]),
+	]
+	if winning_company is None:
+		rows.append(("won", [["tender_id",tender_id]]))
+	else:
+		rows.append(("lost", [["tender_id",tender_id],["winning_company",winning_company]]))
+	return main.insert_many(rows)
+
+def customer_id(name):
+	return main.find_id("customers","customer_id","customer_name",name)
+
+def employee_id(first_name):
+	return main.find_id("employees","emp_id","first_name",first_name)
+
+def item_id(name):
+	return main.find_id("items","item_id","item_name",name)
+
+def tender_id(title):
+	return main.find_id("tenders","tender_id","tender_title",title)
